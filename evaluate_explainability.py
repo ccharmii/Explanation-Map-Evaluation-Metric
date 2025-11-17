@@ -214,7 +214,7 @@ def evaluate_model(model_path, args, device):
             results['iauc'] = float(iauc)
             results['dauc'] = float(dauc)
             print(f"  IAUC: {iauc:.4f} (higher is better)")
-            print(f"  DAUC: {dauc:.4f} (higher is better)")
+            print(f"  DAUC: {dauc:.4f} (lower is better)")
         except Exception as e:
             print(f"  Error in IAUC/DAUC: {e}")
             import traceback
@@ -345,7 +345,7 @@ def main():
     if results.get('iauc') is not None:
         print(f"{'IAUC':<20} {results['iauc']:<15.4f} Higher is better")
     if results.get('dauc') is not None:
-        print(f"{'DAUC':<20} {results['dauc']:<15.4f} Higher is better")
+        print(f"{'DAUC':<20} {results['dauc']:<15.4f} Lower is better")
     if results.get('infidelity') is not None:
         print(f"{'Infidelity':<20} {results['infidelity']:<15.4f} Lower is better")
     if results.get('sensitivity') is not None:
